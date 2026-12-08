@@ -7,7 +7,7 @@ app.get('/', (_request, response) => {
 
   response.type('html').send(`
     <h1>CI/CD Laboaratories</h1>
-    <p>The application is running.</p>
+    <h2>The application is running.</h2>
     <p>Version ${version}</p>
   `);
 });
