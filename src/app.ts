@@ -8,6 +8,7 @@ app.get('/', (_request, response) => {
   response.type('html').send(`
     <h1>CI/CD Laboaratories</h1>
     <h2>The application is running.</h2>
+    <p>Verified by GitHub Actions. Deployed on Render.</p>
     <p>Version ${version}</p>
   `);
 });
