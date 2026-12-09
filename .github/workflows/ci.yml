@@ -14,6 +14,27 @@ permissions:
   contents: read
 
 jobs:
+  source-branch:
+    name: Source branch
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Allow only develop or hotfix/* into main
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          case "$HEAD_REF" in
+            develop|hotfix/*)
+              echo "OK: '$HEAD_REF' may be merged into main."
+              ;;
+            *)
+              echo "::error::Pull requests into main must come from 'develop' or 'hotfix/*', not '$HEAD_REF'. Open the PR against develop instead."
+              exit 1
+              ;;
+          esac
+
   verify:
     name: Verify
     runs-on: ubuntu-latest
