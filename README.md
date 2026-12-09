@@ -110,7 +110,9 @@ Use merge commits (not squash) for pull requests between `develop` and `main`, s
 
 1. Branch from `main` as `hotfix/<name>` and open a pull request into `main`.
 2. Merge it once CI passes. Render deploys to production.
-3. Open a pull request from `main` into `develop` and merge it, so staging and future releases include the fix.
+3. The `Sync develop` workflow opens a pull request from `sync/main-to-develop` (a copy of `main`) into `develop`. Merge it with a merge commit, not squash, so staging and future releases include the fix. If GitHub asks, use **Update branch** first.
+
+`Sync develop` runs on every push to `main`, but only opens a pull request when `main` has commits `develop` is missing. It ignores the merge commits of regular releases. For it to work, enable **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests**.
 
 ### Branch protection
 
