@@ -13,6 +13,12 @@ on:
 permissions:
   contents: read
 
+# On pull requests, a new push cancels the run still going for the same PR.
+# Runs on main and develop always finish: Render deploys only when they pass.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   source-branch:
     name: Source branch
