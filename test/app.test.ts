@@ -37,5 +37,13 @@ test('GET /api/health returns a healthy response', async () => {
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), {
     status: 'ok',
+    environment: 'development',
   });
+});
+
+test('GET / renders the homepage title', async () => {
+  const response = await fetch(`${baseUrl}/`);
+
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /<h1>CI\/CD Laboratories<\/h1>/);
 });

@@ -66,4 +66,19 @@ Continue with the course to add verification and deployment. Keep `package-lock.
 
 ## Configuration
 
-The server uses port `3000` unless `PORT` is set. The home page displays `APP_VERSION`, defaulting to `development`. Neither variable is required to run the starter locally.
+The server uses port `3000` unless `PORT` is set. The home page displays `APP_VERSION`, defaulting to `development`. The home page and `/api/health` also report `APP_ENV`, defaulting to `development`. None of these variables are required to run the app locally.
+
+## Environments
+
+Both Render services are defined in `render.yaml` (Render Blueprint). Each deploys automatically once the CI checks pass on its branch.
+
+| Environment | Branch    | Render service     | `APP_ENV`    |
+|-------------|-----------|--------------------|--------------|
+| Staging     | `develop` | `cicd-lab-staging` | `staging`    |
+| Production  | `main`    | `cicd-lab`         | `production` |
+
+Workflow:
+
+1. Branch from `develop` (`feature/*`) and open a pull request into `develop`. Merging deploys to staging.
+2. Check the change on staging.
+3. Open a pull request from `develop` into `main`. Merging deploys to production.

@@ -1,0 +1,30 @@
+services:
+  # Production: deploys from main
+  - type: web
+    name: cicd-lab
+    runtime: node
+    plan: free
+    region: virginia
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: APP_ENV
+        value: production
+
+  # Staging (lower environment): deploys from develop
+  - type: web
+    name: cicd-lab-staging
+    runtime: node
+    plan: free
+    region: virginia
+    branch: develop
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: APP_ENV
+        value: staging
