@@ -101,7 +101,7 @@ hotfix/*   ──PR──────────────────▶  ma
 2. Open a pull request into `develop`. CI must pass (`Verify`).
 3. Merge it. Render deploys the change to staging.
 4. Check the change on staging.
-5. Open a pull request from `develop` into `main`. If GitHub shows **Update branch**, click it and wait for CI again.
+5. Open a pull request from `develop` into `main`. GitHub may say `develop` is behind `main`: those are only merge commits from earlier releases, so you can ignore it.
 6. Merge it. Render deploys to production.
 
 Use merge commits (not squash) for pull requests between `develop` and `main`, so both branches keep a shared history.
@@ -118,7 +118,7 @@ Use merge commits (not squash) for pull requests between `develop` and `main`, s
 
 - Changes go through pull requests; direct pushes, force pushes and branch deletion are blocked.
 - The `Verify` check (typecheck, tests, build) must pass.
-- The pull request branch must be up to date with its target before merging.
+- On `develop` only, the pull request branch must be up to date with `develop` before merging (use **Update branch** if GitHub asks). `main` does not require this: updating `develop` from `main` would need a direct push to `develop`, which its own rules block.
 - `main` also requires the `Source branch` check: pull requests into `main` are blocked unless they come from `develop` or `hotfix/*`.
 
 No one can bypass these rules, admins included.
