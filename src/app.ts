@@ -9,7 +9,7 @@ app.get('/', (_request, response) => {
 
   response.type('html').send(`
     <h1>CI/CD Laboratories</h1>
-    <h2>The application is running OK!!</h2>
+    <h2>The application is running OK!!!</h2>
     <h3>Lab.</h3>
     <p>Verified by GitHub Actions. Deployed on Render.</p>
     <p>Version ${version}</p>
