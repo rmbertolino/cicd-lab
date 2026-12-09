@@ -77,8 +77,48 @@ Both Render services are defined in `render.yaml` (Render Blueprint). Each deplo
 | Staging     | `develop` | `cicd-lab-staging` | `staging`    |
 | Production  | `main`    | `cicd-lab`         | `production` |
 
-Workflow:
+## Branch workflow
 
-1. Branch from `develop` (`feature/*`) and open a pull request into `develop`. Merging deploys to staging.
-2. Check the change on staging.
-3. Open a pull request from `develop` into `main`. Merging deploys to production.
+```
+feature/*  ──PR──▶  develop  ──PR──▶  main
+                       │                │
+                       ▼                ▼
+                    staging         production
+
+hotfix/*   ──PR──────────────────▶  main  ──PR (sync)──▶  develop
+```
+
+| Branch      | Purpose                                  | Branch from | Merges into |
+|-------------|------------------------------------------|-------------|-------------|
+| `main`      | Production code                          | —           | —           |
+| `develop`   | Integration branch, deployed to staging  | `main`      | `main`      |
+| `feature/*` | New work, fixes, docs (`fix/*`, `docs/*` too) | `develop` | `develop` |
+| `hotfix/*`  | Urgent fixes that cannot wait for staging | `main`     | `main`, then `develop` |
+
+### Day-to-day changes
+
+1. Branch from an up-to-date `develop`, e.g. `feature/my-change`.
+2. Open a pull request into `develop`. CI must pass (`Verify`).
+3. Merge it. Render deploys the change to staging.
+4. Check the change on staging.
+5. Open a pull request from `develop` into `main`. If GitHub shows **Update branch**, click it and wait for CI again.
+6. Merge it. Render deploys to production.
+
+Use merge commits (not squash) for pull requests between `develop` and `main`, so both branches keep a shared history.
+
+### Hotfixes
+
+1. Branch from `main` as `hotfix/<name>` and open a pull request into `main`.
+2. Merge it once CI passes. Render deploys to production.
+3. Open a pull request from `main` into `develop` and merge it, so staging and future releases include the fix.
+
+### Branch protection
+
+`main` and `develop` are protected by GitHub rulesets:
+
+- Changes go through pull requests; direct pushes, force pushes and branch deletion are blocked.
+- The `Verify` check (typecheck, tests, build) must pass.
+- The pull request branch must be up to date with its target before merging.
+- `main` also requires the `Source branch` check: pull requests into `main` are blocked unless they come from `develop` or `hotfix/*`.
+
+No one can bypass these rules, admins included.
