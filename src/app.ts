@@ -2,6 +2,8 @@ import express from 'express';
 
 const app = express();
 
+const environment = process.env.APP_ENV ?? 'development';
+
 app.get('/', (_request, response) => {
   const version = process.env.APP_VERSION ?? 'development';
 
@@ -11,12 +13,14 @@ app.get('/', (_request, response) => {
     <h3>Lab.</h3>
     <p>Verified by GitHub Actions. Deployed on Render.</p>
     <p>Version ${version}</p>
+    <p>Environment ${environment}</p>
   `);
 });
 
 app.get('/api/health', (_request, response) => {
   response.json({
     status: 'ok',
+    environment,
   });
 });
 
