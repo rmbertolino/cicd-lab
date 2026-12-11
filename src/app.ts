@@ -11,7 +11,7 @@ app.get('/', (_request, response) => {
     <h1>CI/CD Laboratories v1.0.0</h1>
     <h2>The application is running OK on Render.com </h2>
     <h3>Lab.</h3>
-    <p>Verified by GitHub Actions. Deployed on Render.</p>
+    <p>Verified by GitHub Actions. Deployed on Render.com.</p>
     <p>Version ${version}</p>
     <p>Environment ${environment}</p>
   `);
